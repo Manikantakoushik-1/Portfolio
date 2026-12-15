@@ -1,0 +1,132 @@
+const $ = id => document.getElementById(id);
+const site = 'https://github.com/Manikantakoushik-1/';
+const many = (n,render) => Array.from({length:n},(_,i)=>render(i)).join('');
+function illustration(key) {
+  let body='';
+  switch(key){
+    case 'stock':return '<img src="stocksense.png" alt="StockSense sales analytics dashboard using synthetic data">';
+    case 'terra':return '<img src="terrain.png" alt="Concept illustration of a river crossing a city">';
+    case 'think':
+      body = many(49,i=>`<rect x="-119" y="-119" width="238" height="238" rx="78" transform="translate(${138+7.5*i} ${178+Math.cos(i*.085)*20}) rotate(${-38+i*2.4})" stroke="hsl(${12+i*.35} 100% ${48+i*.6}%)" stroke-width="1.6"/>`);break;
+    case 'retail':
+      body = many(18,i=>`<rect x="${i*37-4}" y="${200+75*Math.cos(i*.61)-7*i}" width="26" height="340" rx="13" fill="hsl(${262+i} 85% ${60+i*1.2}%)"/>`);break;
+    case 'digits':
+      body=many(3,j=>many(7,i=>`<text x="${26+i*93}" y="${93+j*107}" font-size="85" font-weight="700" fill="#15210e" opacity="${(i*3+j*7)%4*.2+.3}" transform="rotate(${i*4-12} ${26+i*93} ${93+j*107})">${(i*7+j*3)%10}</text>`));break;
+    case 'voice':
+      body=many(82,i=>{const a=15+Math.abs(Math.sin(i*.76)*Math.cos(i*.11))*139*Math.sin(i/82*Math.PI);return `<path d="M${i*8} ${180-a}v${2*a}" stroke="#62e1ff" stroke-width="4" opacity="${.45+.55*Math.sin(i/82*Math.PI)}"/>`});break;
+  }
+  return '<svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+body+'</svg>';
+}
+const work = [
+  {name:'StockSense',art:'stock',status:'Released · v1.0.0',repo:'StockSense',stack:['FastAPI','PostgreSQL','React','Redis'],
+   summary:'Sales analytics, demand forecasts and reorder suggestions from retail transaction files.',
+   question:'What should a retailer reorder?',
+   intro:'I built a retail dashboard that turns transaction CSVs into product rankings, daily forecasts and stock recommendations. I validated the import pipeline with 16,730 synthetic transactions across 12 products and 180 days.',
+   heading:'Keeping the forecasts accountable',
+   detail:'I tested a random forest against sales from the same weekday one week earlier. For laptop stands, that simple baseline had lower error on a 13-day holdout. I also moved forecasting into a PostgreSQL job queue so long runs could finish in the background.',
+   end:'The Docker release passed 65 backend tests and a Chromium integration check in GitHub Actions.'},
+  {name:'TerraShield AI',art:'terra',status:'Design stage · Major project',stack:['Sentinel-1','U-Net','OpenStreetMap'],
+   summary:'A proposed flood mapping and route planning system using satellite radar imagery.',
+   question:'How should a route planner handle uncertain flood maps?',
+   intro:'Our three-person team designed a pipeline to identify likely flooded areas in Sentinel-1 radar images and overlay those predictions on an OpenStreetMap road network.',
+   heading:'When the evidence is incomplete',
+   detail:'The design pairs U-Net segmentation with uncertainty estimates. We proposed assigning higher costs to risky road segments and using Dijkstra or A* to compare possible routes. When the data cannot support a route, the system would flag the case for human review.',
+   end:'This is a design-stage proposal. The cover is an illustration, and the routing method has yet to be validated for emergency use.'},
+  {name:'ThinkTwice',art:'think',status:'Prototype',repo:'ThinkTwice',stack:['Python','LLM evaluation','Streamlit'],
+   summary:'An evaluation tool that compares first answers with responses revised after feedback.',
+   question:'Does a second attempt actually help?',
+   intro:'I built a batch evaluator that runs each task once, then compares that result with a limited loop of critique and revision. Each run records the answers and scores in JSON.',
+   heading:'Matching the test to the task',
+   detail:'The evaluator uses Python assertions for code, numeric comparisons for calculation tasks and a model-based judge for open-ended responses. I used Streamlit to review where retries helped, where they failed and how many attempts they took.'},
+  {name:'RetailIQ',art:'retail',status:'In development',stack:['Python','TypeScript','Accessibility'],
+   summary:'A retail analytics workspace with reusable interface components and automated checks.',
+   question:'How do you keep an analytics interface consistent?',
+   intro:'I built the foundations of the backend and web application and defined shared styles for the interface. I checked how the components behave on narrow screens and with keyboard navigation.',
+   heading:'Development progress',
+   detail:'The foundation passed 58 automated application tests, 46 design-token checks and 11 quality checks. Work on advanced data tables and visualizations is ongoing.'},
+  {name:'MNIST Generalization Study',art:'digits',status:'Experiment',repo:'MNIST-Generalization-Study',stack:['PyTorch','MNIST'],
+   summary:'A study of when a handwritten digit classifier starts to overfit.',
+   question:'What changes when the architecture stays fixed?',
+   intro:'I adjusted the architecture of a digit classifier until it overfit the training data, then kept that architecture fixed to isolate the effects of regularization.',
+   heading:'Comparing learning curves',
+   detail:'I tracked training and validation performance while testing dropout, weight decay and data augmentation. The gap between the curves helped me see when gains on the training set failed to carry over to unseen digits.'},
+  {name:'VaidyaAI',art:'voice',status:'Prototype',repo:'Vaidya_AI',stack:['Voice interface','Multilingual AI'],
+   summary:'A voice-first health information prototype in Telugu, Hindi and English.',
+   question:'Can people ask for information in a familiar language?',
+   intro:'I built a multilingual prototype for spoken health information queries. It supports conversations in Telugu, Hindi and English.',
+   heading:'Finding local services',
+   detail:'The prototype combines the voice interface with a hospital finder. Its scope is general information and service discovery.'}
+];
+const cover = p => `<span class="cover ${p.art}">${illustration(p.art)}</span>`;
+const tags = p => '<span class="tags">'+p.stack.map(s=>'<span>'+s+'</span>').join('')+'</span>';
+const modal = $('detail');
+let projectIndex=0;
+work.forEach((p,i)=>{
+  const card=document.createElement('button');
+  card.className='card';
+  card.setAttribute('aria-haspopup','dialog');
+  card.setAttribute('aria-label','Read about '+p.name);
+  card.innerHTML=cover(p)+`<span class="cardline"><span class="title">${p.name}</span><svg><use href="#plus"/></svg></span><span class="summary">${p.summary}</span>`+tags(p);
+  card.onclick=()=>{
+    projectIndex = i;
+    $('story').innerHTML=`<div class="meta">${p.status}</div><h2 id="detail-title">${p.name}</h2>${cover(p)}${tags(p)}<h3>${p.question}</h3><p>${p.intro}</p><h3>${p.heading}</h3><p>${p.detail}</p>${p.end?'<p>'+p.end+'</p>':''}${p.repo?'<a class="btn primary" href="'+site+p.repo+'"><svg><use href="#github"/></svg>View on GitHub</a>':''}`;
+    if(!modal.open)modal.showModal();
+    else {
+      if(!document.body.classList.contains('still')) $('story').animate([{opacity:.1,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'});
+      $('close').focus({preventScroll:true});
+    }
+    modal.scrollTop=0;
+  };
+  $(i<3?'featured':'more').append(card);
+});
+function browse(offset) {
+  const cards = [...document.querySelectorAll('.card')];
+  cards[(projectIndex + offset + cards.length) % cards.length].click();
+}
+$('prevProject').onclick=()=>browse(-1);
+$('nextProject').onclick=()=>browse(1);
+function dismiss() {
+  if(modal.classList.contains('leaving')) return;
+  if(document.body.classList.contains('still')) { modal.close(); return }
+  modal.classList.add('leaving');
+  setTimeout(()=>{modal.close(); modal.classList.remove('leaving')},180);
+}
+$('close').onclick=dismiss;
+modal.addEventListener('cancel',event=>{event.preventDefault();dismiss()});
+modal.onclick=e=>{if(e.target===modal)dismiss()};
+$('all').onclick=()=>{
+  const expand=$('more').hidden;
+  $('more').hidden=!expand;
+  $('all').setAttribute('aria-expanded',String(expand));
+  $('all').innerHTML=expand?'Show fewer projects <svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg>':'View all projects <svg><use href="#plus"/></svg>';
+  if(expand) $('more').firstElementChild.focus({preventScroll:true});
+  $(expand?'more':'projects').scrollIntoView({block:expand?'center':'start'});
+};
+const menu=$('menu'), nav=$('nav');
+function toggleMenu(open){
+  menu.setAttribute('aria-expanded',String(open));
+  nav.classList.toggle('open',open);
+}
+menu.onclick=()=>{toggleMenu(!nav.classList.contains('open'));if(nav.classList.contains('open')) nav.firstElementChild.focus()};
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggleMenu(false);menu.focus()}});
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggleMenu(false)});
+const sections=[...document.querySelectorAll('main section')];
+function activeLink(){
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+  const current=atEnd?'contact':sections.filter(s=>s.getBoundingClientRect().top<=innerHeight*.32+32).pop()?.id||'home';
+  for(const a of nav.children){
+    if(a.hash==='#'+current)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll',activeLink,{passive:true});
+addEventListener('resize',activeLink);
+activeLink();
+let timer;
+$('copy').onclick=async()=>{
+  const email=document.querySelector('.mail a');
+  try{await navigator.clipboard.writeText(email.textContent);$('feedback').textContent='Email copied'}
+  catch{const range=document.createRange();range.selectNodeContents(email);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$('feedback').textContent='Email selected. Use your device’s copy command.'}
+  clearTimeout(timer);timer=setTimeout(()=>$('feedback').textContent='',3500);
+};

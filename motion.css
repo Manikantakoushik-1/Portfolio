@@ -1,0 +1,136 @@
+:root{--ease:cubic-bezier(.21,.73,.25,1);scrollbar-gutter:stable}
+#progress{position:absolute;bottom:-1px;left:0;width:100%;height:2px;transform:scaleX(0);transform-origin:left;background:var(--lime);box-shadow:0 0 14px #bdff3c63}
+header{transition:background .35s}
+nav a::after{content:"";position:absolute;bottom:-8px;height:2px;border-radius:2px;background:var(--lime);left:0;right:0;transform:scaleX(0);transition:transform .32s var(--ease)}
+nav a:hover::after{transform:scaleX(1)}
+#home{position:relative}
+.studio{position:absolute;inset:0 -6% 0 43%;isolation:isolate;display:grid;place-items:center;user-select:none}
+.studio:before,.studio:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2}
+.studio:before{background:radial-gradient(ellipse at center,#91da180e,transparent 67%)}
+.studio:after{background-image:linear-gradient(#d5fac30b 1px,transparent 1px),linear-gradient(90deg,#d5fac30b 1px,transparent 1px);background-position:center;background-size:50px 50px;mask-image:radial-gradient(ellipse,#000 10%,transparent 70%)}
+.studio .art{inset:2% -2% 4% 6%;mix-blend-mode:screen}
+.studio.ready.portrait .art{animation:appear .55s ease-out both}
+.studio.ready:not(.portrait) .art{opacity:0}
+.studio .art img{mask-image:radial-gradient(ellipse at 44% 49%,black 48%,transparent 78%);object-fit:contain;object-position:center}
+#scene{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:pan-y;outline-offset:-6px;border-radius:25%}
+#scene:active{cursor:grabbing}
+#scene:focus-visible{outline:1px dashed #c0fa3e9c}
+#controls,.switcher,#controls button{display:flex;align-items:center;justify-content:center}
+#controls{position:absolute;bottom:4%;gap:9px;left:50%;transform:translateX(-50%);z-index:2}
+.switcher,#pause{border-radius:40px;background:#121411ba;backdrop-filter:blur(16px);border:1px solid #ffffff26;box-shadow:0 4px 18px #0003}
+.switcher{padding:3px;gap:3px}
+#controls button{width:37px;height:35px;border-radius:32px;color:#b4b9ae;transition:color .25s,background .25s}
+#controls svg{width:19px;height:19px;stroke-width:1.6}
+#controls #pause{height:42px;width:42px}
+#controls #pause svg{width:16px;height:16px}
+#controls button:hover{color:#fff;background-color:#ffffff12}
+#controls button[aria-pressed=true]{color:var(--lime);background:#beff3920}
+#controls button:focus-visible{outline-offset:1px}
+#controls button:active{transform:scale(.94)}
+.intro{pointer-events:none;position:relative}
+.intro :is(.lead,.role,h1,.status){pointer-events:auto;max-width:53%}
+.intro a,.intro .location{pointer-events:auto}
+.btn{position:relative;overflow:hidden;transition:transform .34s var(--ease),box-shadow .4s,background .3s,border-color .3s,color .3s}
+.btn::before{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,#fff4,transparent 78%);transform:translateX(-110%);transition:transform .65s}
+.btn:hover::before{transform:translateX(110%)}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary:hover{box-shadow:0 6px 28px #bbff392d}
+.btn:active{transform:scale(.97)}
+.social a svg,.brand img,.cardline svg,.profiles a,#all svg,footer a{transition:transform .35s var(--ease),color .3s}
+.social a:hover svg,.brand:hover img,.profiles a:hover,footer a:hover{transform:translateY(-3px)}
+.card:is(:hover,:focus-visible) .cardline svg,#all:hover svg{transform:rotate(90deg)}
+.card{perspective:850px}
+.card .cover{width:100%;transition:transform .55s var(--ease),box-shadow .55s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card.moving .cover{transition-duration:.16s,.5s;box-shadow:0 15px 30px #0009;will-change:transform}
+.card .cover:after{opacity:.35;transition:opacity .45s;background:radial-gradient(circle at var(--sx,-140%) var(--sy,-140%),#fff3,transparent 53%);pointer-events:none}
+.card.moving .cover:after{opacity:1}
+.card:hover .cover>*{transform:scale(1.04)}
+.grid .card:nth-child(2){--lag:65ms}
+.grid .card:nth-child(3){--lag:130ms}
+.exp-title{position:relative}
+#experience>.exp-title{max-width:none}
+#signal{display:block;width:92%;height:164px;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 80%,transparent);margin-top:34px}
+.browse{display:flex;justify-content:space-between;gap:12px;margin-top:26px;border-top:1px solid var(--line);padding-top:21px;font-size:.9rem;color:#c3c8be}
+#nextProject{color:var(--lime)}
+#nextProject:hover{color:white}
+dialog[open]{animation:openPanel .36s var(--ease) both}
+dialog[open]::backdrop{animation:appear .3s both}
+dialog.leaving[open]{animation:closePanel .18s ease-in both}
+dialog.leaving[open]::backdrop{animation:disappear .18s both}
+@keyframes openPanel{from{transform:translateY(22px) scale(.965);opacity:0}to{transform:none;opacity:1}}
+@keyframes closePanel{to{transform:translateY(16px) scale(.985);opacity:0}}
+@keyframes appear{from{opacity:0}}
+@keyframes disappear{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+@keyframes emerge{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #c0fa3e18,0 0 14px #c0fa3e44}50%{box-shadow:0 0 0 8px #c0fa3e05,0 0 23px #c0fa3e88}}
+body:not(.still) .status i{animation:pulse 2.8s ease-in-out infinite}
+body:not(.entered) .intro>*{animation:rise .72s var(--ease) backwards}
+h1{animation-delay:.06s!important}.intro .role{animation-delay:.12s}.intro .lead{animation-delay:.17s}.intro .links{animation-delay:.22s}.intro .social{animation-delay:.28s}
+body:not(.entered) .studio{animation:emerge .9s var(--ease) backwards}
+.revealed{animation:rise .66s var(--ease) var(--lag,0ms) backwards}
+nav.open{animation:openPanel .26s var(--ease)}
+@media(max-width:1050px){.studio{left:46%;right:-6%}}
+@media(max-width:850px){
+.studio{left:50%}
+#signal{width:35%;height:74px;position:absolute;right:0;top:-16px;margin:0}
+nav a::after{display:none}
+}
+@media(max-width:670px){
+.hero{--studio-h:clamp(205px,56vw,340px)}
+.studio{left:0;right:0;top:0;bottom:auto;height:var(--studio-h);pointer-events:none}
+.studio:before,.studio:after{left:54%;right:-8%}
+.studio #scene,.studio .art{width:50%;height:84%;inset:1% -7% auto auto;pointer-events:auto}
+.studio .art{pointer-events:none;mask-image:none}
+.intro :is(.lead,.role,h1,.status){max-width:none}
+.intro h1,.intro .status{width:max-content;max-width:64%;pointer-events:none}
+.intro .role{margin-top:calc(var(--studio-h) - 22.6vw - 60px)}
+#controls{left:auto;right:0;bottom:-1px;transform:none;gap:6px;pointer-events:auto}
+#controls button{width:32px;height:32px}
+#controls #pause{width:36px;height:36px}
+#controls svg{width:17px;height:17px}
+.switcher{padding:2px;gap:1px}
+#signal{height:56px;top:-10px}
+}
+body.still *,body.still *::before,body.still *::after,body.still dialog[open]::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html:has(body.still){scroll-behavior:auto}
+.still .card .cover,.still .card .cover>*,.still .btn,.still .social svg,.still .brand img,.still .profiles a,.still footer a,.still .btn::before{transform:none!important}
+.still .btn::before{display:none}
+@media(prefers-reduced-motion:reduce){body:not(.entered) .intro>*,body:not(.entered) .studio{animation:none}}
+@media(max-width:365px){
+.intro .status{letter-spacing:0;gap:7px;font-size:.75rem}
+.studio #scene,.studio .art{inset:4% -7% auto auto;height:78%}
+}
+body.still .cardline svg,body.still #all svg{transform:none!important}
+body.still .card:hover .cover::after{opacity:0}
+body.still .studio.ready.portrait .art{animation:none}
+
+/* The pointer itself is native, so the click target never trails the mouse. */
+.pointer-halo{display:none}
+@media (any-pointer:fine) and (any-hover:hover) and (forced-colors:none){
+  html.precise,html.precise body,html.precise body *,html.precise dialog::backdrop{
+    cursor:url("cursor.svg") 9 9,auto!important;
+  }
+  html.precise :is(button,a,button *,a *){cursor:url("cursor.svg") 9 9,pointer!important}
+  html.precise #scene{cursor:url("cursor.svg") 9 9,grab!important}
+  html.precise .pointer-halo{
+    display:block;position:fixed;pointer-events:none;z-index:9999;left:0;top:0;
+    width:0;height:0;opacity:0;will-change:transform;transition:opacity .14s;
+  }
+  html.precise .pointer-halo.present{opacity:1}
+  .pointer-halo::before,.pointer-halo::after{
+    content:"";position:absolute;inset:-16px;box-sizing:border-box;
+    border-radius:50%;border:1px solid #c0fa3eaa;
+    box-shadow:0 0 0 1px #10170442,0 0 14px #bafd3d14;
+    transition:transform .26s var(--ease),background .22s,border-color .25s;
+  }
+  .pointer-halo::after{opacity:0;box-shadow:none}
+  .pointer-halo[data-mode="action"]::before{transform:scale(1.32);border-color:#d0ff72;background:#c0fa3e18}
+  .pointer-halo[data-mode="primary"]::before{transform:scale(1.2);border-color:#101709ac;background:#10170910}
+  .pointer-halo[data-mode="cover"]::before{transform:scale(1.57);border-color:#ebffb8;background:#0a100e38;box-shadow:0 0 12px #0005}
+  .pointer-halo[data-mode="orbit"]::before{transform:scale(1.55);border:1.2px dashed #ddff90;box-shadow:0 0 9px #10170452,inset 0 0 10px #c0fa3e27}
+  .pointer-halo.down::before{transform:scale(.74);border-color:#fff;transition-duration:.09s}
+  body:not(.still) .pointer-halo.down::after{animation:tapWave .44s ease-out both}
+  body.still .pointer-halo::before{transform:none}
+}
+@keyframes tapWave{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(2.2)}}
