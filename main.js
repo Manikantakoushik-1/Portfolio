@@ -8,8 +8,7 @@ function illustration(key) {
     case 'terra':return '<img src="terrain.png" alt="Concept illustration of a river crossing a city">';
     case 'think':
       body = many(49,i=>`<rect x="-119" y="-119" width="238" height="238" rx="78" transform="translate(${138+7.5*i} ${178+Math.cos(i*.085)*20}) rotate(${-38+i*2.4})" stroke="hsl(${12+i*.35} 100% ${48+i*.6}%)" stroke-width="1.6"/>`);break;
-    case 'retail':
-      body = many(18,i=>`<rect x="${i*37-4}" y="${200+75*Math.cos(i*.61)-7*i}" width="26" height="340" rx="13" fill="hsl(${262+i} 85% ${60+i*1.2}%)"/>`);break;
+    case 'retail':return '<img src="retailiq-cover.webp" alt="RetailIQ executive overview with synthetic revenue, customer and product analytics">';
     case 'digits':
       body=many(3,j=>many(7,i=>`<text x="${26+i*93}" y="${93+j*107}" font-size="85" font-weight="700" fill="#15210e" opacity="${(i*3+j*7)%4*.2+.3}" transform="rotate(${i*4-12} ${26+i*93} ${93+j*107})">${(i*7+j*3)%10}</text>`));break;
     case 'voice':
@@ -18,6 +17,13 @@ function illustration(key) {
   return '<svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+body+'</svg>';
 }
 const work = [
+  {name:'RetailIQ',art:'retail',status:'Released · v1.0.0 · Public demo',repo:'RetailIQ',demo:'https://manikantakoushik-1.github.io/Portfolio/retailiq/',release:'https://github.com/Manikantakoushik-1/RetailIQ/releases/tag/v1.0.0',stack:['FastAPI','PostgreSQL','React','TypeScript','Machine learning','Docker'],
+   summary:'Full-stack retail intelligence: sales analytics, customer segmentation, churn prediction, customer value and product recommendations.',
+   question:'How can retailers turn historical transactions into actionable customer insights?',
+   intro:'I built a decision-support platform that validates and imports transaction data, reconciles sales and returns, and explores customer behavior through RFM segmentation and Customer 360 profiles. It includes product analytics, explainable churn risk, fixed-horizon spending forecasts, recommendations, campaign planning and model evaluation.',
+   heading:'Engineering for correctness and reproducibility',
+   detail:'The modular FastAPI backend uses PostgreSQL, SQLAlchemy and Alembic, with dataset-scoped queries, bounded pagination and versioned model artifacts. Native Python logistic regression, ridge regression and item co-occurrence ranking are evaluated against baselines using chronological splits. The React and TypeScript workspace includes accessible components, interactive charts and responsive layouts.',
+   end:'The Docker-based private stack includes health and readiness probes, structured logs, read-only database access and GitHub Actions quality and deployment checks. Phase 10 local acceptance recorded 676 automated application tests. The public demo offers nine interactive screens using a deterministic synthetic snapshot; it requires no login, does not expose the private API or real customer records, and does not send campaigns. Full source, setup instructions, architecture and evidence are in the repository.'},
   {name:'StockSense',art:'stock',status:'Released · v1.0.0',repo:'StockSense',stack:['FastAPI','PostgreSQL','React','Redis'],
    summary:'Sales analytics, demand forecasts and reorder suggestions from retail transaction files.',
    question:'What should a retailer reorder?',
@@ -38,12 +44,6 @@ const work = [
    intro:'I built a batch evaluator that runs each task once, then compares that result with a limited loop of critique and revision. Each run records the answers and scores in JSON.',
    heading:'Matching the test to the task',
    detail:'The evaluator uses Python assertions for code, numeric comparisons for calculation tasks and a model-based judge for open-ended responses. I used Streamlit to review where retries helped, where they failed and how many attempts they took.'},
-  {name:'RetailIQ',art:'retail',status:'In development',stack:['Python','TypeScript','Accessibility'],
-   summary:'A retail analytics workspace with reusable interface components and automated checks.',
-   question:'How do you keep an analytics interface consistent?',
-   intro:'I built the foundations of the backend and web application and defined shared styles for the interface. I checked how the components behave on narrow screens and with keyboard navigation.',
-   heading:'Development progress',
-   detail:'The foundation passed 58 automated application tests, 46 design-token checks and 11 quality checks. Work on advanced data tables and visualizations is ongoing.'},
   {name:'MNIST Generalization Study',art:'digits',status:'Experiment',repo:'MNIST-Generalization-Study',stack:['PyTorch','MNIST'],
    summary:'A study of when a handwritten digit classifier starts to overfit.',
    question:'What changes when the architecture stays fixed?',
@@ -59,6 +59,8 @@ const work = [
 ];
 const cover = p => `<span class="cover ${p.art}">${illustration(p.art)}</span>`;
 const tags = p => '<span class="tags">'+p.stack.map(s=>'<span>'+s+'</span>').join('')+'</span>';
+const demoLink = p => '<a class="btn primary" href="'+p.demo+'" aria-label="Open '+p.name+' live demo">Live demo <span aria-hidden="true">↗</span></a>';
+const repoLink = p => '<a class="btn" href="'+site+p.repo+'" aria-label="View '+p.name+' on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>';
 const modal = $('detail');
 let projectIndex=0;
 work.forEach((p,i)=>{
@@ -69,7 +71,7 @@ work.forEach((p,i)=>{
   card.innerHTML=cover(p)+`<span class="cardline"><span class="title">${p.name}</span><svg><use href="#plus"/></svg></span><span class="summary">${p.summary}</span>`+tags(p);
   card.onclick=()=>{
     projectIndex = i;
-    $('story').innerHTML=`<div class="meta">${p.status}</div><h2 id="detail-title">${p.name}</h2>${cover(p)}${tags(p)}<h3>${p.question}</h3><p>${p.intro}</p><h3>${p.heading}</h3><p>${p.detail}</p>${p.end?'<p>'+p.end+'</p>':''}${p.repo?'<a class="btn primary" href="'+site+p.repo+'"><svg><use href="#github"/></svg>View on GitHub</a>':''}`;
+    $('story').innerHTML=`<div class="meta">${p.status}</div><h2 id="detail-title">${p.name}</h2>${cover(p)}${p.demo?'<div class="project-actions">'+demoLink(p)+repoLink(p)+'</div>':''}${tags(p)}<h3>${p.question}</h3><p>${p.intro}</p><h3>${p.heading}</h3><p>${p.detail}</p>${p.end?'<p>'+p.end+'</p>':''}${p.release?'<a class="release-link" href="'+p.release+'">Release notes · v1.0.0 <span aria-hidden="true">↗</span></a>':p.repo?'<a class="btn primary" href="'+site+p.repo+'"><svg><use href="#github"/></svg>View on GitHub</a>':''}`;
     if(!modal.open)modal.showModal();
     else {
       if(!document.body.classList.contains('still')) $('story').animate([{opacity:.1,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out'});
@@ -77,7 +79,17 @@ work.forEach((p,i)=>{
     }
     modal.scrollTop=0;
   };
-  $(i<3?'featured':'more').append(card);
+  const grid=$(i<3?'featured':'more');
+  if(p.demo){
+    const entry=document.createElement('article');
+    entry.className='project-entry';
+    entry.append(card);
+    const actions=document.createElement('div');
+    actions.className='project-actions';
+    actions.innerHTML=demoLink(p)+repoLink(p);
+    entry.append(actions);
+    grid.append(entry);
+  } else grid.append(card);
 });
 function browse(offset) {
   const cards = [...document.querySelectorAll('.card')];

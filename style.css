@@ -135,3 +135,12 @@ footer{align-items:flex-start;flex-direction:column-reverse;gap:20px}
 @media(max-width:440px){.head h2{font-size:6.3vw}#all{font-size:.8125rem}.links .btn{padding:0 8px}}
 @media(max-width:360px){.status{letter-spacing:0;gap:7px}.art{top:25px;left:64%}.links .btn svg,.head #all svg{display:none}.social{gap:13px}.location{padding-left:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* Direct links for released, interactive project showcases. */
+.project-entry{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.project-entry .card{width:100%;min-width:0}
+.project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:17px}
+.project-actions .btn{height:42px;padding:0 15px;font-size:.87rem}
+#story .project-actions{margin-top:0;margin-bottom:18px}
+#story .project-actions .btn{margin-top:0;height:42px}
+#story .release-link{display:inline-block;margin-top:20px;color:var(--lime);font-weight:700}
