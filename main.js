@@ -8,7 +8,7 @@ function illustration(key) {
     case 'terra':return '<img src="terrain.png" alt="Concept illustration of a river crossing a city">';
     case 'think':
       body = many(49,i=>`<rect x="-119" y="-119" width="238" height="238" rx="78" transform="translate(${138+7.5*i} ${178+Math.cos(i*.085)*20}) rotate(${-38+i*2.4})" stroke="hsl(${12+i*.35} 100% ${48+i*.6}%)" stroke-width="1.6"/>`);break;
-    case 'retail':return '<img src="retailiq-cover.webp" alt="RetailIQ executive overview with synthetic revenue, customer and product analytics">';
+    case 'retail':return '<img src="retailiq-cover.webp?v=inr-1" alt="RetailIQ executive overview with synthetic revenue in Indian rupees, customer and product analytics">';
     case 'digits':
       body=many(3,j=>many(7,i=>`<text x="${26+i*93}" y="${93+j*107}" font-size="85" font-weight="700" fill="#15210e" opacity="${(i*3+j*7)%4*.2+.3}" transform="rotate(${i*4-12} ${26+i*93} ${93+j*107})">${(i*7+j*3)%10}</text>`));break;
     case 'voice':
